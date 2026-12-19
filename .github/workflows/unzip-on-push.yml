@@ -19,12 +19,7 @@ jobs:
           
       - name: Unzip python files
         run: |
-          find . -name "*.zip"; do
-            echo "Unzipping $file"
-            
-            unzip -o "$file"
-            rm "$file"
-          done
+          find -iname '*.zip' -delete
 
       - name: Commit extracted files
         run: |
