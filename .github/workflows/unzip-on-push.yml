@@ -1,0 +1,42 @@
+name: Unzip on push
+
+permissions:
+  contents: write
+
+on:
+  push:
+    paths:
+      - '**.zip'
+
+jobs:
+  Unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+          
+      - name: Unzip python files
+        run: |
+          find . -name "*.zip"; do
+            echo "Unzipping $file"
+            
+            unzip -o "$file"
+            rm "$file"
+          done
+
+      - name: Commit extracted files
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          
+          git add .
+          
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Auto-unzip zip files and cleanup"
+            git pull --rebase origin ${{ github.ref_name }}
+            git push origin ${{ github.ref_name }}
+          fi
