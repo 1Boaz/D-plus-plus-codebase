@@ -16,10 +16,15 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: true
-          
-      - name: Unzip python files
+
+      - name: Unzip ZIP files
         run: |
-          find -iname '*.zip' -delete
+          find . -name "*.zip" -type f -print0 | while IFS= read -r -d '' file; do
+            echo "Unzipping $file"
+            
+            unzip -o "$file"
+            rm "$file"
+          done
 
       - name: Commit extracted files
         run: |
