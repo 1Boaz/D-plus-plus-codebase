@@ -25,7 +25,7 @@ async def main():
     current_run = 1
     num_of_runs = 5
 
-    robot.hub.screen.draw_text(20, 10, f"Run: {str(current_run)}")
+    robot.hub.screen.draw_text(20, 10, f"Runing: run {str(current_run)}")
     robot.hub.light.animate((Color.GREEN, Color.BLACK), 300)
 
     while True:
